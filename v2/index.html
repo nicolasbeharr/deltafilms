@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delta Films | Fotografía y Video en Puerto Rico</title>
 <meta name="description" content="Delta Films — Ariel Quiroz Rivera, fotógrafo y videógrafo en Puerto Rico. Bodas, eventos, fitness, deportes y real estate. Your vision, our mission.">
-<link rel="icon" href="../assets/img/logo.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
 <meta name="theme-color" content="#070707">
 <meta name="robots" content="noindex">
 <meta name="author" content="Nicolas Behar">
@@ -24,9 +24,10 @@
 <meta name="twitter:title" content="Delta Films | Fotografía y Video en Puerto Rico">
 <meta name="twitter:description" content="Tu visión, nuestra misión. Bodas, eventos, fitness, deportes y real estate.">
 <meta name="twitter:image" content="https://nicolasbeharr.github.io/deltafilms/assets/img/og-preview.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800;900&family=Poppins:wght@300;400;500;600&family=Antic+Didone&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Poppins:wght@300;400;500&family=Antic+Didone&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#DD5805; --orange-hi:#FF6A0D; --peach:#FFD1B5;
@@ -40,7 +41,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
 .eyebrow{font-family:var(--body);font-weight:500;font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;color:var(--peach)}
@@ -406,6 +407,7 @@ html.cine .hero h1 .li{display:block}
 .wi{display:inline-block;will-change:transform}
 
 /* grano de película */
+@media (hover:none){.grain-all{display:none}}
 .grain-all{position:fixed;inset:-50%;z-index:65;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(-2%,-4%)}}
 
@@ -435,13 +437,13 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
-<div class="intro" aria-hidden="true"><i></i><b><img src="../assets/img/logo.png" alt="">DELTA FILMS</b><s></s><i></i></div>
+<div class="intro" aria-hidden="true"><i></i><b><img src="../assets/img/logo-96.webp" width="88" height="96" alt="">DELTA FILMS</b><s></s><i></i></div>
 
 <!-- ============ HEADER ============ -->
 <header id="top">
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Delta Films, inicio">
-      <img src="../assets/img/logo.png" alt="Logo Delta Films">
+      <img src="../assets/img/logo-96.webp" width="88" height="96" alt="Logo Delta Films">
       <span>DELTA FILMS</span>
     </a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -478,9 +480,9 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
       </div>
     </div>
     <div class="stack rv" aria-hidden="true">
-      <figure class="f1"><img src="../assets/img/nandcweddingday.jpg" alt=""></figure>
-      <figure class="f2"><img src="../assets/img/arciasession.jpg" alt=""></figure>
-      <figure class="f3"><img src="../assets/img/carlyaniscriollos2026weightlifting.jpg" alt=""></figure>
+      <figure class="f1"><img width="1024" height="1536" decoding="async" src="../assets/img/nandcweddingday.webp" alt=""></figure>
+      <figure class="f2"><img fetchpriority="high" width="1024" height="1536" decoding="async" src="../assets/img/arciasession.webp" alt=""></figure>
+      <figure class="f3"><img width="1024" height="1674" decoding="async" src="../assets/img/carlyaniscriollos2026weightlifting.webp" alt=""></figure>
       <svg class="slash" viewBox="0 0 400 120" fill="none">
         <line x1="10" y1="110" x2="330" y2="14" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/>
         <path d="M352 4 L376 44 L328 44 Z" stroke="#fff" stroke-width="2"/>
@@ -494,7 +496,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
 <section class="vf" id="visor" aria-label="Detrás del lente">
   <div class="vf-pin">
     <div class="vf-frame">
-      <video muted playsinline loop preload="auto" poster="../assets/video/visor.jpg" aria-label="Toma aérea con drone de Occidental Caribe, Punta Cana"></video>
+      <video muted playsinline loop preload="none" data-poster="../assets/video/visor.webp" aria-label="Toma aérea con drone de Occidental Caribe, Punta Cana"></video>
       <div class="vf-hud" aria-hidden="true">
         <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
         <span class="rd rec"><i></i>Rec</span>
@@ -524,7 +526,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
 <section class="about" id="nosotros">
   <div class="wrap about-grid">
     <div class="about-photo rv">
-      <img src="../assets/img/0609.jpg" alt="Retrato en silueta, sesión de Delta Films" loading="lazy">
+      <img width="1024" height="1536" decoding="async" src="../assets/img/0609.webp" alt="Retrato en silueta, sesión de Delta Films" loading="lazy">
       <div class="badge">Ariel Quiroz Rivera<small>Fotógrafo &amp; Videógrafo</small></div>
     </div>
     <div class="rv">
@@ -554,7 +556,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
     </div>
 
     <article class="svc rv">
-      <div class="svc-img"><img src="../assets/img/svc-camara.jpg" alt="Cámara Sony en mano" loading="lazy"><span class="num">01</span></div>
+      <div class="svc-img"><img width="1122" height="1402" decoding="async" src="../assets/img/svc-camara.webp" alt="Cámara Sony en mano" loading="lazy"><span class="num">01</span></div>
       <div class="svc-body">
         <div class="eyebrow">Your vision, our mission</div>
         <h3>Fotografía <span class="accent">&amp;</span> Video</h3>
@@ -570,7 +572,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
     </article>
 
     <article class="svc rv">
-      <div class="svc-img"><img src="../assets/img/stierfitness.jpg" alt="Sesión fitness en blanco y negro" loading="lazy"><span class="num">02</span></div>
+      <div class="svc-img"><img width="1024" height="1536" decoding="async" src="../assets/img/stierfitness.webp" alt="Sesión fitness en blanco y negro" loading="lazy"><span class="num">02</span></div>
       <div class="svc-body">
         <div class="eyebrow">Your vision, our mission</div>
         <h3>Fitness <span class="accent">&amp;</span> Deportes</h3>
@@ -586,7 +588,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
     </article>
 
     <article class="svc rv">
-      <div class="svc-img"><img src="../assets/img/svc-eventos.jpg" alt="Concierto con luces y público" loading="lazy"><span class="num">03</span></div>
+      <div class="svc-img"><img width="1600" height="1067" decoding="async" src="../assets/img/svc-eventos.webp" alt="Concierto con luces y público" loading="lazy"><span class="num">03</span></div>
       <div class="svc-body">
         <div class="eyebrow">Your vision, our mission</div>
         <h3>Propiedades <span class="accent">&amp;</span> Eventos</h3>
@@ -602,7 +604,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
     </article>
 
     <article class="svc rv">
-      <div class="svc-img"><img src="../assets/img/nandcweddingday.jpg" alt="Pareja de novios el día de su boda" loading="lazy"><span class="num">04</span></div>
+      <div class="svc-img"><img width="1024" height="1536" decoding="async" src="../assets/img/nandcweddingday.webp" alt="Pareja de novios el día de su boda" loading="lazy"><span class="num">04</span></div>
       <div class="svc-body">
         <div class="eyebrow">Tu historia. Nuestra visión.</div>
         <h3>Bodas</h3>
@@ -648,22 +650,22 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
       <span class="strip-count" aria-hidden="true"><b>01</b> / 16</span>
     </div>
     <div class="masonry" id="gallery">
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/arciasession.jpg" alt="Retrato a contraluz naranja" loading="lazy"><figcaption><small>Sesión</small>Arcia Session</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/corsacupserie.jpg" alt="Buggies en pista" loading="lazy"><figcaption><small>Deportes</small>Go Kart Buggies</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/nandcweddingday.jpg" alt="Novios besándose" loading="lazy"><figcaption><small>Boda</small>N &amp; C Wedding Day</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/carlyaniscriollos2026weightlifting.jpg" alt="Atleta de halterofilia con medalla" loading="lazy"><figcaption><small>Halterofilia</small>Carlyanis · Criollos 2026</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/haciendaangelina.jpg" alt="Terraza iluminada de noche" loading="lazy"><figcaption><small>Lugar</small>Hacienda Angelina</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/babyrevealandproposal.jpg" alt="Pareja abrazada con sonograma" loading="lazy"><figcaption><small>Sesión</small>El inicio de un para siempre</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/stierfitness.jpg" alt="Atleta fitness en blanco y negro" loading="lazy"><figcaption><small>Fitness</small>Stier Fitness</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/haciendaangelinapirateskidsbrunch.jpg" alt="Cantante disfrazado de pirata" loading="lazy"><figcaption><small>Evento</small>Hacienda Angelina Pirates Brunch</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/doggieweenpawtyhyatthouse.jpg" alt="Evento al aire libre con mascotas" loading="lazy"><figcaption><small>Evento</small>Doggieween Pawty · Hyatt House</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/sande20sanniversary.jpg" alt="Pareja celebrando aniversario" loading="lazy"><figcaption><small>Sesión</small>S &amp; E 20's Anniversary</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/arcia0609.jpg" alt="Retrato urbano en auto" loading="lazy"><figcaption><small>Sesión</small>Arcia 06/09</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/witzairylaureano15s.jpg" alt="Quinceañera en vestido entre árboles" loading="lazy"><figcaption><small>Quinceañero</small>Witzairy Laureano 15's</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/festivaldelafuerza.jpg" alt="Banner del Festival de la Fuerza en Gurabo" loading="lazy"><figcaption><small>Halterofilia</small>Festival de la Fuerza</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/anzel1sbirthday.jpg" alt="Niño en su primer cumpleaños" loading="lazy"><figcaption><small>Cumpleaños</small>Anzel 1's Birthday</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/0609.jpg" alt="Silueta de perfil" loading="lazy"><figcaption><small>Sesión</small>06/09</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="../assets/img/quinceanerodeivianeilyzcasillas.jpg" alt="Quinceañera sobre un Jeep" loading="lazy"><figcaption><small>Quinceañero</small>Quinceañero de Ivianeilyz Casillas</figcaption></figure>    </div>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/arciasession-512.webp 512w, ../assets/img/arciasession.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/arciasession.webp" alt="Retrato a contraluz naranja" loading="lazy"><figcaption><small>Sesión</small>Arcia Session</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="683" decoding="async" srcset="../assets/img/corsacupserie-512.webp 512w, ../assets/img/corsacupserie.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 680px" src="../assets/img/corsacupserie.webp" alt="Buggies en pista" loading="lazy"><figcaption><small>Deportes</small>Go Kart Buggies</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/nandcweddingday-512.webp 512w, ../assets/img/nandcweddingday.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/nandcweddingday.webp" alt="Novios besándose" loading="lazy"><figcaption><small>Boda</small>N &amp; C Wedding Day</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1674" decoding="async" srcset="../assets/img/carlyaniscriollos2026weightlifting-512.webp 512w, ../assets/img/carlyaniscriollos2026weightlifting.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/carlyaniscriollos2026weightlifting.webp" alt="Atleta de halterofilia con medalla" loading="lazy"><figcaption><small>Halterofilia</small>Carlyanis · Criollos 2026</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="683" decoding="async" srcset="../assets/img/haciendaangelina-512.webp 512w, ../assets/img/haciendaangelina.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 680px" src="../assets/img/haciendaangelina.webp" alt="Terraza iluminada de noche" loading="lazy"><figcaption><small>Lugar</small>Hacienda Angelina</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/babyrevealandproposal-512.webp 512w, ../assets/img/babyrevealandproposal.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/babyrevealandproposal.webp" alt="Pareja abrazada con sonograma" loading="lazy"><figcaption><small>Sesión</small>El inicio de un para siempre</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/stierfitness-512.webp 512w, ../assets/img/stierfitness.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/stierfitness.webp" alt="Atleta fitness en blanco y negro" loading="lazy"><figcaption><small>Fitness</small>Stier Fitness</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/haciendaangelinapirateskidsbrunch-512.webp 512w, ../assets/img/haciendaangelinapirateskidsbrunch.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/haciendaangelinapirateskidsbrunch.webp" alt="Cantante disfrazado de pirata" loading="lazy"><figcaption><small>Evento</small>Hacienda Angelina Pirates Brunch</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="683" decoding="async" srcset="../assets/img/doggieweenpawtyhyatthouse-512.webp 512w, ../assets/img/doggieweenpawtyhyatthouse.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 680px" src="../assets/img/doggieweenpawtyhyatthouse.webp" alt="Evento al aire libre con mascotas" loading="lazy"><figcaption><small>Evento</small>Doggieween Pawty · Hyatt House</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1532" decoding="async" srcset="../assets/img/sande20sanniversary-512.webp 512w, ../assets/img/sande20sanniversary.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/sande20sanniversary.webp" alt="Pareja celebrando aniversario" loading="lazy"><figcaption><small>Sesión</small>S &amp; E 20's Anniversary</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/arcia0609-512.webp 512w, ../assets/img/arcia0609.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/arcia0609.webp" alt="Retrato urbano en auto" loading="lazy"><figcaption><small>Sesión</small>Arcia 06/09</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/witzairylaureano15s-512.webp 512w, ../assets/img/witzairylaureano15s.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/witzairylaureano15s.webp" alt="Quinceañera en vestido entre árboles" loading="lazy"><figcaption><small>Quinceañero</small>Witzairy Laureano 15's</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="612" decoding="async" srcset="../assets/img/festivaldelafuerza-512.webp 512w, ../assets/img/festivaldelafuerza.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 680px" src="../assets/img/festivaldelafuerza.webp" alt="Banner del Festival de la Fuerza en Gurabo" loading="lazy"><figcaption><small>Halterofilia</small>Festival de la Fuerza</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/anzel1sbirthday-512.webp 512w, ../assets/img/anzel1sbirthday.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/anzel1sbirthday.webp" alt="Niño en su primer cumpleaños" loading="lazy"><figcaption><small>Cumpleaños</small>Anzel 1's Birthday</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/0609-512.webp 512w, ../assets/img/0609.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/0609.webp" alt="Silueta de perfil" loading="lazy"><figcaption><small>Sesión</small>06/09</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img width="1024" height="1536" decoding="async" srcset="../assets/img/quinceanerodeivianeilyzcasillas-512.webp 512w, ../assets/img/quinceanerodeivianeilyzcasillas.webp 1024w" sizes="(max-width:600px) 50vw, (max-width:1000px) 33vw, 300px" src="../assets/img/quinceanerodeivianeilyzcasillas.webp" alt="Quinceañera sobre un Jeep" loading="lazy"><figcaption><small>Quinceañero</small>Quinceañero de Ivianeilyz Casillas</figcaption></figure>    </div>
     <div class="port-cta rv">
       <a class="btn ghost" href="https://deltafilms.pixieset.com/" target="_blank" rel="noopener"><span class="t">Ver galerías completas</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -683,22 +685,22 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
     </div>
     <div class="reels" id="reels">
       <div class="reel rv" tabindex="0" role="button" data-src="../assets/video/realestate.mp4" aria-label="Ver video: Occidental Caribe, Punta Cana">
-        <video muted loop playsinline preload="none" poster="../assets/video/realestate.jpg" data-loop="../assets/video/realestate-loop.mp4"></video>
+        <video muted loop playsinline preload="none" data-poster="../assets/video/realestate.webp" data-loop="../assets/video/realestate-loop.mp4"></video>
         <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:24</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
         <div class="meta"><small>Real Estate · Drone</small><b>Occidental Caribe · Punta Cana</b></div>
       </div>
       <div class="reel rv" tabindex="0" role="button" data-src="../assets/video/carlyanis.mp4" aria-label="Ver video: Carlyanis, Respeto x Respeto">
-        <video muted loop playsinline preload="none" poster="../assets/video/carlyanis.jpg" data-loop="../assets/video/carlyanis-loop.mp4"></video>
+        <video muted loop playsinline preload="none" data-poster="../assets/video/carlyanis.webp" data-loop="../assets/video/carlyanis-loop.mp4"></video>
         <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:25</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
         <div class="meta"><small>Halterofilia</small><b>Carlyanis · Respeto x Respeto</b></div>
       </div>
       <div class="reel rv" tabindex="0" role="button" data-src="../assets/video/stier.mp4" aria-label="Ver video: Stier Fitness">
-        <video muted loop playsinline preload="none" poster="../assets/video/stier.jpg?v=2" data-loop="../assets/video/stier-loop.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="../assets/video/stier.webp?v=2" data-loop="../assets/video/stier-loop.mp4?v=3"></video>
         <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:23</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
         <div class="meta"><small>Fitness</small><b>Stier Fitness</b></div>
       </div>
       <div class="reel rv" tabindex="0" role="button" data-src="../assets/video/promo.mp4" aria-label="Ver video: Lanzamiento de ropa">
-        <video muted loop playsinline preload="none" poster="../assets/video/promo.jpg?v=2" data-loop="../assets/video/promo-loop.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="../assets/video/promo.webp?v=2" data-loop="../assets/video/promo-loop.mp4?v=3"></video>
         <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>1:11</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
         <div class="meta"><small>Promo</small><b>Lanzamiento de ropa</b></div>
       </div>
@@ -710,13 +712,13 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
 <section class="mv" style="padding-top:20px">
   <div class="wrap mv-grid">
     <div class="mv-card rv">
-      <img src="../assets/img/svc-foto.jpg" alt="" loading="lazy">
+      <img width="1600" height="667" decoding="async" src="../assets/img/svc-foto.webp" alt="" loading="lazy">
       <div class="eyebrow">Lo que hacemos</div>
       <h3>Misión</h3>
       <p>Capturar emociones, historias y momentos irrepetibles a través de la fotografía y el video, transformándolos en piezas visuales llenas de significado.</p>
     </div>
     <div class="mv-card rv">
-      <img src="../assets/img/svc-bodas.jpg" alt="" loading="lazy">
+      <img width="1554" height="648" decoding="async" src="../assets/img/svc-bodas.webp" alt="" loading="lazy">
       <div class="eyebrow">Hacia dónde vamos</div>
       <h3>Visión</h3>
       <p>Ser una marca reconocida por convertir momentos en historias visuales impactantes, inspirando a otros a ver el mundo a través de imágenes que transmiten emoción y verdad.</p>
@@ -752,7 +754,7 @@ html.stack-svc .svc::after{content:"";position:absolute;inset:0;background:#000;
 
 <footer>
   <div class="wrap">
-    <a href="#inicio" class="brand"><img src="../assets/img/logo.png" alt="Delta Films"><span>DELTA FILMS</span></a>
+    <a href="#inicio" class="brand"><img src="../assets/img/logo-96.webp" width="88" height="96" alt="Delta Films"><span>DELTA FILMS</span></a>
     <span>Your vision, our mission · Puerto Rico</span>
     <span>© <span id="yr">2026</span> Delta Films. Todos los derechos reservados.</span>
   </div>
@@ -808,9 +810,12 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key
 (()=>{
 const root=document.documentElement,vfV=document.querySelector('.vf video');
 const portrait=matchMedia('(max-aspect-ratio:1/1)').matches;
-const vfSrc='../assets/video/'+(portrait?'visor-m.mp4':'visor.mp4');vfV.src=vfSrc;
+// portadas: la del visor según orientación; las de los reels solo cuando se acercan
+vfV.poster=portrait?'../assets/video/visor-m.webp':vfV.dataset.poster;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster})}}),{rootMargin:'100% 0px'}).observe(document.getElementById('reels'));
+const vfSrc='../assets/video/'+(portrait?'visor-m.mp4':'visor.mp4');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger;
-if(still){document.querySelector('.intro')?.remove();vfV.autoplay=true;vfV.play().catch(()=>{});return}
+if(still){document.querySelector('.intro')?.remove();vfV.src=vfSrc;vfV.autoplay=true;vfV.play().catch(()=>{});return}
 gsap.registerPlugin(ScrollTrigger);
 root.classList.add('cine');
 
@@ -846,7 +851,9 @@ const pad=n=>String(n).padStart(2,'0');
 let vDur=0,want=0,busy=false;
 vfV.addEventListener('loadedmetadata',()=>{vDur=vfV.duration;busy=false;vfV.pause();seek()});
 // el video entero en memoria (blob) para que adelantar y retroceder con el scroll sea instantáneo
-fetch(vfSrc).then(r=>r.blob()).then(b=>{vfV.src=URL.createObjectURL(b)}).catch(()=>{});
+// se descarga solo cuando el visor se acerca (no compite con la carga inicial)
+let vfGo=false;const vfLoad=()=>{if(vfGo)return;vfGo=true;vfV.preload='auto';fetch(vfSrc).then(r=>r.blob()).then(b=>{vfV.src=URL.createObjectURL(b)}).catch(()=>{vfV.src=vfSrc})};
+addEventListener('scroll',vfLoad,{once:true,passive:true});addEventListener('load',()=>setTimeout(vfLoad,2500));
 vfV.addEventListener('seeked',()=>{busy=false;if(Math.abs(vfV.currentTime-want)>.03)seek()});
 function seek(){if(!vDur||busy)return;busy=true;vfV.currentTime=want}
 const vfTl=gsap.timeline({scrollTrigger:{trigger:'.vf',start:'top top',end:'bottom bottom',scrub:.6,
@@ -883,7 +890,7 @@ mm.add('(min-width:1001px)',()=>{
   // portafolio como tira de película horizontal
   root.classList.add('strip');
   const sec=document.getElementById('portafolio'),strip=document.getElementById('gallery'),cnt=document.querySelector('.strip-count b');
-  const shots=[...strip.children];shots.forEach(s=>{s.classList.add('in');const im=s.querySelector('img');im.loading='eager'});
+  const shots=[...strip.children];shots.forEach(s=>s.classList.add('in'));
   const dist=()=>Math.max(0,strip.scrollWidth+strip.offsetLeft-document.documentElement.clientWidth+40);
   const size=()=>{sec.style.height=(dist()+innerHeight)+'px'};size();ScrollTrigger.addEventListener('refreshInit',size);
   const tw=gsap.to(strip,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true,
