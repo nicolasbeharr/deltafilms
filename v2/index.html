@@ -52,8 +52,8 @@ a{color:inherit;text-decoration:none}
 .serif{font-family:var(--serif);font-style:normal}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,7,7,.93);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:42px;width:auto}
@@ -71,7 +71,7 @@ header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-col
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.75}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform;z-index:-1;opacity:.75}
 .glow.g1{width:620px;height:620px;background:var(--orange);right:-180px;top:-120px;opacity:.55}
 .glow.g2{width:460px;height:460px;background:#ff8a3d;left:-200px;bottom:-160px;opacity:.38}
 .grain{position:absolute;inset:0;z-index:-1;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -408,8 +408,9 @@ html.cine .hero h1 .li{display:block}
 
 /* grano de película */
 @media (hover:none){.grain-all{display:none}}
-.grain-all{position:fixed;inset:-50%;z-index:65;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(-2%,-4%)}}
+.grain-all{position:fixed;inset:0;z-index:65;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+/* grano a tamaño de pantalla: mover el fondo, no una capa 4x más grande (era lo que trababa el scroll) */
+@keyframes grain{0%{background-position:0 0}20%{background-position:-50px 40px}40%{background-position:60px -70px}60%{background-position:-30px 80px}80%{background-position:70px 20px}100%{background-position:-20px -40px}}
 
 /* cursor */
 html.has-cur,html.has-cur *{cursor:none!important}
@@ -821,8 +822,8 @@ root.classList.add('cine');
 
 // scroll suave (solo escritorio; en touch se deja el scroll nativo)
 let lenis=null;
-if(window.Lenis){
-  lenis=new Lenis({lerp:.11,smoothWheel:true});
+if(window.Lenis&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  lenis=new Lenis({lerp:.16,smoothWheel:true});
   lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis.scrollTo(t,{duration:1.4})}));
