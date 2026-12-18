@@ -94,13 +94,15 @@ header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-col
 .btn svg{width:18px;height:18px}
 
 .stack{position:relative;height:600px}
-.stack figure{position:absolute;width:56%;aspect-ratio:2/3;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px -20px rgba(0,0,0,.9);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.stack figure img{width:100%;height:100%;object-fit:cover}
-.stack .f1{left:0;top:60px;transform:rotate(-7deg);z-index:1}
-.stack .f2{left:24%;top:0;transform:rotate(2deg);z-index:3}
-.stack .f3{right:0;top:110px;transform:rotate(9deg);z-index:2}
-.stack:hover .f1{transform:rotate(-10deg) translateX(-14px)}
-.stack:hover .f3{transform:rotate(12deg) translateX(14px)}
+.stack{pointer-events:none}
+.stack figure{position:absolute;left:22%;top:0;width:56%;aspect-ratio:2/3;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.stack figure video{width:100%;height:100%;object-fit:cover;display:block}
+.stack video::-webkit-media-controls-start-playback-button{display:none}
+/* data-p: 0 al frente, 1 derecha, 2 escondida, 3 izquierda */
+.stack [data-p="0"]{transform:rotate(2deg);z-index:3}
+.stack [data-p="1"]{transform:translate(39%,18%) rotate(9deg);z-index:2}
+.stack [data-p="2"]{transform:translateY(10%) scale(.8);z-index:0;opacity:0}
+.stack [data-p="3"]{transform:translate(-39%,10%) rotate(-7deg);z-index:1}
 .stack .slash{position:absolute;z-index:4;left:-6%;bottom:-10px;width:70%;pointer-events:none}
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 .scroll-cue span{width:1px;height:42px;background:linear-gradient(var(--orange),transparent);animation:cue 2s infinite}
@@ -175,9 +177,10 @@ section{padding:120px 0}
 .pay-note b{color:var(--peach);font-weight:500}
 
 /* portfolio */
-.masonry{columns:4 260px;column-gap:16px}
-.shot{break-inside:avoid;margin-bottom:16px;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#111}
-.shot img{width:100%;transition:transform .8s,filter .5s;filter:saturate(.95)}
+.masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:16px}
+.shot{aspect-ratio:2/3;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#111}
+.shot.wide{grid-column:span 2;aspect-ratio:auto}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .5s;filter:saturate(.95)}
 .shot:hover img{transform:scale(1.05);filter:saturate(1.1)}
 .shot figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;transform:translateY(100%);transition:transform .4s}
 .shot figcaption small{display:block;font-family:var(--body);font-weight:400;letter-spacing:.1em;color:var(--peach);font-size:.68rem;margin-bottom:2px}
@@ -187,41 +190,7 @@ section{padding:120px 0}
   .shot img{border-radius:14px}
   .shot figcaption{position:static;transform:none;background:none;padding:8px 2px 4px}
 }
-.port-cta{display:flex;justify-content:center;margin-top:40px}
-
-/* video reels */
-.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.reel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#111;cursor:pointer;isolation:isolate;border:1px solid var(--line);transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.reel:hover,.reel:focus-visible{border-color:var(--orange);transform:translateY(-4px)}
-.reel:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.reel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 55%,rgba(0,0,0,.88))}
-.reel .dur{position:absolute;top:14px;right:14px;font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.08em;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
-.reel .dur{display:flex;align-items:center;gap:6px}
-.reel .dur{padding:6.5px 9px 3.5px}
-.reel .dur svg{width:9px;height:9px;fill:var(--orange);transform:translateY(-1.5px)}
-.reel .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 10px 30px rgba(221,88,5,.45);transform:scale(.7);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
-.reel .play svg{width:22px;height:22px;margin-left:4px}
-@media (hover:hover){.reel:hover .play,.reel:focus-visible .play{transform:scale(1);opacity:1}}
-.reel .meta{position:absolute;left:0;right:0;bottom:0;padding:18px}
-.reel .meta small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:4px}
-.reel .meta b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem;line-height:1.15}
-.vlb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:30px}
-.vlb.open{display:flex}
-.vlb video{max-height:calc(100vh - 60px);max-height:calc(100svh - 60px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000}
-.vlb .x{position:absolute;top:22px;right:22px;background:rgba(255,255,255,.08);border:1px solid #333;color:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;z-index:2}
-.vlb .x:hover{border-color:var(--orange)}
-.vlb .x svg{width:20px;height:20px}
-@media (max-width:1000px){.reels{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){
-  .reels{gap:10px}
-  .reel{border-radius:14px}
-  .reel .meta{padding:12px}
-  .reel .meta b{font-size:.82rem}
-  .reel .meta small{font-size:.58rem;letter-spacing:.14em}
-  .reel .dur{top:10px;right:10px;font-size:.64rem}
-  .vlb{padding:0}.vlb video{max-height:100svh;border-radius:0}.vlb .x{top:16px;right:16px}
-}
+.port-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
 
 /* mission */
 .mv{position:relative;overflow:hidden}
@@ -300,8 +269,8 @@ footer .brand img{height:32px}
   .pillars{grid-template-columns:1fr}
   .about-photo .badge{right:12px}
   .about-photo::before{inset:10px -8px -10px 10px}
-  .masonry{columns:2;column-gap:10px}
-  .shot{margin-bottom:10px;border-radius:12px}
+  .masonry{grid-template-columns:1fr 1fr;gap:10px}
+  .shot{border-radius:12px}
   .shot figcaption{font-size:.7rem;padding:30px 10px 10px}
   .mv-card{padding:36px 26px;min-height:300px}
   .brand span{display:none}
@@ -329,7 +298,6 @@ footer .brand img{height:32px}
       <a href="#nosotros"><span class="t">Nosotros</span></a>
       <a href="#servicios"><span class="t">Servicios</span></a>
       <a href="#portafolio"><span class="t">Portafolio</span></a>
-      <a href="#video"><span class="t">Video</span></a>
       <a href="#contacto"><span class="t">Contacto</span></a>
       <a class="ig" href="https://www.instagram.com/delt_afilms" target="_blank" rel="noopener" aria-label="Instagram de Delta Films">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg>
@@ -352,15 +320,16 @@ footer .brand img{height:32px}
       </h1>
       <p class="lead rv">Capturamos emociones, historias y momentos irrepetibles, y los convertimos en <em>piezas visuales</em> llenas de significado. Bodas, eventos, fitness, deportes y propiedades.</p>
       <div class="btns rv">
-        <a class="btn primary" href="#portafolio"><span class="t">Ver portafolio</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" download><span class="t">Abrir portafolio</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
         <a class="btn ghost" href="https://wa.me/19392239494?text=Hola%20Delta%20Films%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener"><span class="t">Cotizar por WhatsApp</span></a>
       </div>
     </div>
     <div class="stack rv" aria-hidden="true">
-      <figure class="f1"><img src="assets/img/nandcweddingday.jpg" alt=""></figure>
-      <figure class="f2"><img src="assets/img/arciasession.jpg" alt=""></figure>
-      <figure class="f3"><img src="assets/img/carlyaniscriollos2026weightlifting.jpg" alt=""></figure>
+      <figure data-p="0"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-realestate.webp" data-src="assets/video/hero-realestate.mp4"></video></figure>
+      <figure data-p="1"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-stier.webp" data-src="assets/video/hero-stier.mp4"></video></figure>
+      <figure data-p="2"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-promo.webp" data-src="assets/video/hero-promo.mp4"></video></figure>
+      <figure data-p="3"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-carlyanis.webp" data-src="assets/video/hero-carlyanis.mp4"></video></figure>
       <svg class="slash" viewBox="0 0 400 120" fill="none">
         <line x1="10" y1="110" x2="330" y2="14" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/>
         <path d="M352 4 L376 44 L328 44 Z" stroke="#fff" stroke-width="2"/>
@@ -502,63 +471,21 @@ footer .brand img{height:32px}
         <div class="eyebrow">Proyectos seleccionados</div>
         <h2 class="h-display">Porta<span class="accent">folio.</span></h2>
       </div>
-      <p>Bodas, sesiones, eventos y deporte en Puerto Rico. Toca cualquier foto para verla en grande.</p>
+      <p>Una muestra de nuestro trabajo. El portafolio completo, con los videos, está en el PDF (17 MB).</p>
     </div>
     <div class="masonry" id="gallery">
-      <figure class="shot rv" tabindex="0"><img src="assets/img/arciasession.jpg" alt="Retrato a contraluz naranja" loading="lazy"><figcaption><small>Sesión</small>Arcia Session</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/corsacupserie.jpg" alt="Buggies en pista" loading="lazy"><figcaption><small>Deportes</small>Go Kart Buggies</figcaption></figure>
       <figure class="shot rv" tabindex="0"><img src="assets/img/nandcweddingday.jpg" alt="Novios besándose" loading="lazy"><figcaption><small>Boda</small>N &amp; C Wedding Day</figcaption></figure>
+      <figure class="shot wide rv" tabindex="0"><img src="assets/img/corsacupserie.jpg" alt="Buggies en pista" loading="lazy"><figcaption><small>Deportes</small>Go Kart Buggies</figcaption></figure>
+      <figure class="shot rv" tabindex="0"><img src="assets/img/arciasession.jpg" alt="Retrato a contraluz naranja" loading="lazy"><figcaption><small>Sesión</small>Arcia Session</figcaption></figure>
       <figure class="shot rv" tabindex="0"><img src="assets/img/carlyaniscriollos2026weightlifting.jpg" alt="Atleta de halterofilia con medalla" loading="lazy"><figcaption><small>Halterofilia</small>Carlyanis · Criollos 2026</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/haciendaangelina.jpg" alt="Terraza iluminada de noche" loading="lazy"><figcaption><small>Lugar</small>Hacienda Angelina</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/babyrevealandproposal.jpg" alt="Pareja abrazada con sonograma" loading="lazy"><figcaption><small>Sesión</small>El inicio de un para siempre</figcaption></figure>
       <figure class="shot rv" tabindex="0"><img src="assets/img/stierfitness.jpg" alt="Atleta fitness en blanco y negro" loading="lazy"><figcaption><small>Fitness</small>Stier Fitness</figcaption></figure>
       <figure class="shot rv" tabindex="0"><img src="assets/img/haciendaangelinapirateskidsbrunch.jpg" alt="Cantante disfrazado de pirata" loading="lazy"><figcaption><small>Evento</small>Hacienda Angelina Pirates Brunch</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/doggieweenpawtyhyatthouse.jpg" alt="Evento al aire libre con mascotas" loading="lazy"><figcaption><small>Evento</small>Doggieween Pawty · Hyatt House</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/sande20sanniversary.jpg" alt="Pareja celebrando aniversario" loading="lazy"><figcaption><small>Sesión</small>S &amp; E 20's Anniversary</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/arcia0609.jpg" alt="Retrato urbano en auto" loading="lazy"><figcaption><small>Sesión</small>Arcia 06/09</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/witzairylaureano15s.jpg" alt="Quinceañera en vestido entre árboles" loading="lazy"><figcaption><small>Quinceañero</small>Witzairy Laureano 15's</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/festivaldelafuerza.jpg" alt="Banner del Festival de la Fuerza en Gurabo" loading="lazy"><figcaption><small>Halterofilia</small>Festival de la Fuerza</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/anzel1sbirthday.jpg" alt="Niño en su primer cumpleaños" loading="lazy"><figcaption><small>Cumpleaños</small>Anzel 1's Birthday</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/0609.jpg" alt="Silueta de perfil" loading="lazy"><figcaption><small>Sesión</small>06/09</figcaption></figure>
-      <figure class="shot rv" tabindex="0"><img src="assets/img/quinceanerodeivianeilyzcasillas.jpg" alt="Quinceañera sobre un Jeep" loading="lazy"><figcaption><small>Quinceañero</small>Quinceañero de Ivianeilyz Casillas</figcaption></figure>    </div>
+      <figure class="shot rv" tabindex="0"><img src="assets/img/babyrevealandproposal.jpg" alt="Pareja abrazada con sonograma" loading="lazy"><figcaption><small>Sesión</small>El inicio de un para siempre</figcaption></figure>
+    </div>
     <div class="port-cta rv">
+      <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" download><span class="t">Descargar portafolio</span></a>
       <a class="btn ghost" href="https://deltafilms.pixieset.com/" target="_blank" rel="noopener"><span class="t">Ver galerías completas</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VIDEO ============ -->
-<section id="video" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow">Reels &amp; contenido</div>
-        <h2 class="h-display">En <span class="accent">movimiento.</span></h2>
-      </div>
-      <p>Videos editados para Instagram Reels y TikTok: propiedades, deporte, fitness y marcas. Toca cualquiera para verlo con sonido.</p>
-    </div>
-    <div class="reels" id="reels">
-      <div class="reel rv" tabindex="0" role="button" data-src="assets/video/realestate.mp4" aria-label="Ver video: Occidental Caribe, Punta Cana">
-        <video muted loop playsinline preload="none" poster="assets/video/realestate.jpg" data-loop="assets/video/realestate-loop.mp4"></video>
-        <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:24</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <div class="meta"><small>Real Estate · Drone</small><b>Occidental Caribe · Punta Cana</b></div>
-      </div>
-      <div class="reel rv" tabindex="0" role="button" data-src="assets/video/carlyanis.mp4" aria-label="Ver video: Carlyanis, Respeto x Respeto">
-        <video muted loop playsinline preload="none" poster="assets/video/carlyanis.jpg" data-loop="assets/video/carlyanis-loop.mp4"></video>
-        <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:25</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <div class="meta"><small>Halterofilia</small><b>Carlyanis · Respeto x Respeto</b></div>
-      </div>
-      <div class="reel rv" tabindex="0" role="button" data-src="assets/video/stier.mp4" aria-label="Ver video: Stier Fitness">
-        <video muted loop playsinline preload="none" poster="assets/video/stier.jpg?v=2" data-loop="assets/video/stier-loop.mp4?v=3"></video>
-        <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>0:23</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <div class="meta"><small>Fitness</small><b>Stier Fitness</b></div>
-      </div>
-      <div class="reel rv" tabindex="0" role="button" data-src="assets/video/promo.mp4" aria-label="Ver video: Lanzamiento de ropa">
-        <video muted loop playsinline preload="none" poster="assets/video/promo.jpg?v=2" data-loop="assets/video/promo-loop.mp4?v=3"></video>
-        <span class="dur"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>1:11</span><span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <div class="meta"><small>Promo</small><b>Lanzamiento de ropa</b></div>
-      </div>
     </div>
   </div>
 </section>
@@ -623,10 +550,6 @@ footer .brand img{height:32px}
   <button class="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
   <div class="lb-cap"></div>
 </div>
-<div class="vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Video">
-  <button class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <video controls playsinline preload="none"></video>
-</div>
 
 <script>
 // header + menu
@@ -645,16 +568,13 @@ function close(){lb.classList.remove('open');document.body.style.overflow=''}
 shots.forEach((s,i)=>{s.addEventListener('click',()=>show(i));s.addEventListener('keydown',e=>{if(e.key==='Enter')show(i)})});
 lb.querySelector('.x').onclick=close;lb.querySelector('.prev').onclick=()=>show(cur-1);lb.querySelector('.next').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
-// video reels: muted loop previews play only while visible
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.loop;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
-const vlb=document.getElementById('vlb'),vlbV=vlb.querySelector('video');
-function vClose(){vlbV.pause();vlbV.removeAttribute('src');vlbV.load();vlb.classList.remove('open');document.body.style.overflow=''}
-document.querySelectorAll('.reel').forEach(r=>{const v=r.querySelector('video');if(!reduce)vio.observe(v);
-  const open=()=>{vlbV.src=r.dataset.src;vlb.classList.add('open');document.body.style.overflow='hidden';vlbV.play().catch(()=>{})};
-  r.addEventListener('click',open);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
-vlb.querySelector('.x').onclick=vClose;vlb.addEventListener('click',e=>{if(e.target===vlb)vClose()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&vlb.classList.contains('open'))vClose()});
+// hero: the cards slide sideways by themselves; only the front video plays, and only while visible
+const stack=document.querySelector('.stack'),cards=[...stack.querySelectorAll('figure')],lite=navigator.connection&&navigator.connection.saveData;let seen=false;
+function front(){cards.forEach(c=>{const v=c.firstElementChild;if(c.dataset.p==='0'&&seen){if(!lite){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}}else v.pause()})}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;front()},{threshold:.2}).observe(stack);
+  setInterval(()=>{if(seen&&!document.hidden){cards.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);front()}},4500);
+}
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 </script>
 </body>
