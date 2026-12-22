@@ -231,9 +231,37 @@ footer .brand img{height:32px}
 .lb .x{top:22px;right:22px}.lb .prev{left:22px;top:50%;transform:translateY(-50%)}.lb .next{right:22px;top:50%;transform:translateY(-50%)}
 @media (max-width:600px){.lb{padding:0}.lb img{max-width:100vw;border-radius:0}.lb .prev,.lb .next{top:auto;bottom:16px;transform:none}.lb .prev{left:16px}.lb .next{right:16px}.lb .x{top:16px;right:16px}.lb-cap{bottom:32px;padding:0 84px}}
 
+/* elegir versión del portafolio */
+.pick{margin:auto;width:min(620px,100vw - 32px);max-height:calc(100svh - 32px);overflow:auto;padding:38px 34px 34px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:24px}
+.pick::backdrop{background:rgba(0,0,0,.82)}
+.pick[open]{animation:pick-in .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pick-in{from{opacity:0;transform:translateY(16px)}}
+.pick h2{font-size:clamp(1.5rem,5.4vw,2.1rem);padding-right:52px}
+.pick-x{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pick-x:hover{border-color:var(--orange)}
+.pick-x svg{width:18px;height:18px}
+.pick-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.pick-ops a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);transition:border-color .2s,background .2s}
+.pick-ops a:hover{border-color:var(--orange);background:#191310}
+.pick-ops a:focus-visible,.pick-x:focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
+.pick-ops .tapa{display:flex;align-items:center;justify-content:center;height:clamp(140px,40vw,230px);margin-bottom:18px}
+.pick-ops img{max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 14px 34px -12px #000}
+.pick-ops b{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.pick-ops small{color:var(--muted);font-size:.84rem;margin-top:4px}
+@media (max-width:480px){.pick{padding:28px 18px 20px}.pick-x{top:16px;right:16px}.pick-ops{gap:10px;margin-top:20px}.pick-ops a{padding:16px 8px 14px}.pick-ops b{font-size:.86rem;letter-spacing:.02em}}
+@media (max-width:340px){.pick{padding:24px 14px 14px}.pick-ops{gap:8px}.pick-ops a{padding:14px 5px 12px}.pick-ops b{font-size:.76rem;letter-spacing:0}.pick-ops small{font-size:.7rem;white-space:nowrap}}
+@media (max-height:480px){.pick{padding:20px 24px}.pick-x{top:12px;right:16px}.pick-ops{margin-top:18px}.pick-ops a{padding:14px}.pick-ops .tapa{height:130px;margin-bottom:12px}}
+
+/* intro: el logo se dibuja al cargar */
+.intro{display:none}
+.intro-on .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000;cursor:pointer;transition:opacity .45s}
+.intro-on .intro.fin{opacity:0;pointer-events:none}
+.intro video{width:min(74vw,48svh,420px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 22% 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 22% 78%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
+.intro-wait .rv.in{opacity:0;transform:translateY(34px)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee-track{animation:none}*{transition:none!important}}
 
 /* responsive */
@@ -298,6 +326,23 @@ footer .brand img{height:32px}
 </style>
 </head>
 <body>
+<!-- intro: una vez por visita; se quita sola si el video no arranca, y con un toque -->
+<div class="intro" id="intro" aria-hidden="true"><video muted playsinline disablepictureinpicture preload="none" width="600" height="798"></video></div>
+<script>
+(()=>{
+  const h=document.documentElement,el=document.getElementById('intro'),v=el.firstElementChild;
+  let visto=false;try{visto=sessionStorage.intro;sessionStorage.intro=1}catch(e){}
+  if(visto||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))return el.remove();
+  h.classList.add('intro-on','intro-wait');
+  let listo=false;
+  const fin=()=>{if(listo)return;listo=true;h.classList.remove('intro-wait');el.classList.add('fin');setTimeout(()=>{el.remove();h.classList.remove('intro-on')},500)};
+  const espera=setTimeout(fin,2000);
+  v.muted=true;v.onplaying=()=>{clearTimeout(espera);setTimeout(fin,4500)};
+  v.onended=v.onerror=el.onclick=fin;
+  addEventListener('keydown',fin,{once:true});
+  v.src='assets/video/intro-logo.mp4';v.play().catch(fin);
+})();
+</script>
 
 <!-- ============ HEADER ============ -->
 <header id="top">
@@ -333,7 +378,7 @@ footer .brand img{height:32px}
       </h1>
       <p class="lead rv">Capturamos emociones, historias y momentos irrepetibles, y los convertimos en <em>piezas visuales</em> llenas de significado. Bodas, eventos, fitness, deportes y propiedades.</p>
       <div class="btns rv">
-        <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" download><span class="t">Abrir portafolio</span>
+        <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" data-pick download><span class="t">Abrir portafolio</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
         <a class="btn ghost" href="https://wa.me/19392239494?text=Hola%20Delta%20Films%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener"><span class="t">Cotizar por WhatsApp</span></a>
       </div>
@@ -484,7 +529,7 @@ footer .brand img{height:32px}
         <div class="eyebrow">Proyectos seleccionados</div>
         <h2 class="h-display">Porta<span class="accent">folio.</span></h2>
       </div>
-      <p>Una muestra de nuestro trabajo. El portafolio completo, con los videos, está en el PDF (17 MB).</p>
+      <p>Una muestra de nuestro trabajo. El portafolio completo, con los videos, está en un PDF para celular o para computadora.</p>
     </div>
     <div class="masonry" id="gallery">
       <figure class="shot rv" tabindex="0"><img src="assets/img/nandcweddingday.jpg" alt="Novios besándose" loading="lazy"><figcaption><small>Boda</small>N &amp; C Wedding Day</figcaption></figure>
@@ -496,7 +541,7 @@ footer .brand img{height:32px}
       <figure class="shot rv" tabindex="0"><img src="assets/img/babyrevealandproposal.jpg" alt="Pareja abrazada con sonograma" loading="lazy"><figcaption><small>Sesión</small>El inicio de un para siempre</figcaption></figure>
     </div>
     <div class="port-cta rv">
-      <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" download><span class="t">Descargar portafolio</span></a>
+      <a class="btn primary" href="assets/Delta-Films-Portafolio-2026.pdf" data-pick download><span class="t">Descargar portafolio</span></a>
     </div>
   </div>
 </section>
@@ -553,6 +598,16 @@ footer .brand img{height:32px}
   </div>
 </footer>
 
+<!-- elegir versión del portafolio -->
+<dialog class="pick" id="pick" aria-labelledby="pick-t">
+  <h2 class="h-display" id="pick-t">¿Dónde lo vas a <span class="accent">ver?</span></h2>
+  <button class="pick-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pick-ops">
+    <a href="assets/Delta-Films-Portafolio-2026.pdf" download="Delta-Films-Portafolio-2026-Celular.pdf"><span class="tapa"><img src="assets/img/portafolio-celular.webp" width="360" height="640" alt="" fetchpriority="low"></span><b>Celular</b><small>Vertical · 17 MB</small></a>
+    <a href="assets/Delta-Films-Portafolio-2026-Computadora.pdf" download><span class="tapa"><img src="assets/img/portafolio-computadora.webp" width="640" height="495" alt="" fetchpriority="low"></span><b>Computadora</b><small>Horizontal · 16 MB</small></a>
+  </div>
+</dialog>
+
 <!-- lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -572,6 +627,12 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// portafolio: elegir celular o computadora (sin <dialog>, el botón baja el de celular)
+const pick=document.getElementById('pick');
+if(pick.showModal){
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick.showModal()}));
+  pick.addEventListener('click',e=>{const r=pick.getBoundingClientRect(),fuera=e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right;if(e.target===pick?fuera:e.target.closest('.pick-x,.pick-ops a'))pick.close()});
+}
 // lightbox
 const shots=[...document.querySelectorAll('#gallery .shot')],lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.lb-cap');let cur=0;
 function show(i){cur=(i+shots.length)%shots.length;const im=shots[cur].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=shots[cur].querySelector('figcaption').lastChild.textContent.trim();lb.classList.add('open');document.body.style.overflow='hidden'}
