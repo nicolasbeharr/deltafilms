@@ -336,7 +336,7 @@ footer .brand img{height:32px}
   h.classList.add('intro-on','intro-wait');
   let listo=false;
   const fin=()=>{if(listo)return;listo=true;h.classList.remove('intro-wait');el.classList.add('fin');setTimeout(()=>{el.remove();h.classList.remove('intro-on')},500)};
-  const espera=setTimeout(fin,2000);
+  const espera=setTimeout(fin,3000);
   v.muted=true;v.onplaying=()=>{clearTimeout(espera);setTimeout(fin,4500)};
   v.onended=v.onerror=el.onclick=fin;
   addEventListener('keydown',fin,{once:true});
