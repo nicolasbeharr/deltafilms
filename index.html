@@ -68,9 +68,10 @@ header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-col
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.75}
-.glow.g1{width:620px;height:620px;background:var(--orange);right:-180px;top:-120px;opacity:.55}
-.glow.g2{width:460px;height:460px;background:#ff8a3d;left:-200px;bottom:-160px;opacity:.38}
+/* el resplandor es un degradado: con filter:blur(90px) Safari repintaba todo el inicio en cada cuadro */
+.glow{position:absolute;z-index:-1}
+.glow.g1{width:1020px;height:1020px;background:radial-gradient(closest-side,rgba(221,88,5,1) 0%,rgba(221,88,5,1) 10%,rgba(221,88,5,0.99) 20%,rgba(221,88,5,0.96) 30%,rgba(221,88,5,0.88) 40%,rgba(221,88,5,0.73) 50%,rgba(221,88,5,0.52) 60%,rgba(221,88,5,0.3) 70%,rgba(221,88,5,0.14) 80%,rgba(221,88,5,0.05) 90%,rgba(221,88,5,0) 100%);right:-380px;top:-320px;opacity:.55}
+.glow.g2{width:860px;height:860px;background:radial-gradient(closest-side,rgba(255,138,61,0.99) 0%,rgba(255,138,61,0.98) 10%,rgba(255,138,61,0.95) 20%,rgba(255,138,61,0.87) 30%,rgba(255,138,61,0.74) 40%,rgba(255,138,61,0.57) 50%,rgba(255,138,61,0.38) 60%,rgba(255,138,61,0.22) 70%,rgba(255,138,61,0.1) 80%,rgba(255,138,61,0.04) 90%,rgba(255,138,61,0) 100%);left:-400px;bottom:-360px;opacity:.38}
 .grain{position:absolute;inset:0;z-index:-1;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(3.4rem,9vw,8.6rem);margin:22px 0 26px}
@@ -96,7 +97,7 @@ header.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-col
 .stack{position:relative;height:600px}
 .stack{pointer-events:none}
 .stack figure{position:absolute;left:22%;top:0;width:56%;aspect-ratio:2/3;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.stack figure video{width:100%;height:100%;object-fit:cover;display:block}
+.stack figure video,.stack figure canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .stack video::-webkit-media-controls-start-playback-button{display:none}
 /* data-p: 0 al frente, 1 derecha, 2 escondida, 3 izquierda */
 .stack [data-p="0"]{transform:rotate(2deg);z-index:3}
@@ -204,7 +205,7 @@ section{padding:120px 0}
 
 /* contact */
 .contact{text-align:center;position:relative;overflow:hidden;isolation:isolate}
-.contact .glow.g3{width:700px;height:700px;background:var(--orange);left:50%;top:60%;transform:translate(-50%,-50%);opacity:.35}
+.contact .glow.g3{width:1100px;height:1100px;background:radial-gradient(closest-side,rgba(221,88,5,1) 0%,rgba(221,88,5,1) 10%,rgba(221,88,5,1) 20%,rgba(221,88,5,0.98) 30%,rgba(221,88,5,0.93) 40%,rgba(221,88,5,0.8) 50%,rgba(221,88,5,0.59) 60%,rgba(221,88,5,0.35) 70%,rgba(221,88,5,0.16) 80%,rgba(221,88,5,0.05) 90%,rgba(221,88,5,0) 100%);left:50%;top:60%;transform:translate(-50%,-50%);opacity:.35}
 .contact h2{font-size:clamp(3rem,10vw,8rem);margin:20px 0}
 .contact p.lead{color:#d6d6d6;max-width:560px;margin:0 auto}
 .contact .btns{justify-content:center}
@@ -224,7 +225,7 @@ footer .brand img{height:32px}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:30px}
 .lb.open{display:flex}
 .lb img{max-height:calc(100vh - 150px);max-height:calc(100svh - 150px);max-width:min(1000px,calc(100vw - 150px));border-radius:12px;object-fit:contain}
-.lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.lb-cap{pointer-events:none;position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
 .lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid #333;color:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .lb button:hover{border-color:var(--orange)}
 .lb button svg{width:20px;height:20px}
@@ -433,7 +434,7 @@ function introLogo(caja,D,hoja){
       </div>
     </div>
     <div class="stack rv" aria-hidden="true">
-      <figure data-p="0"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-realestate.webp" data-src="assets/video/hero-realestate.mp4"></video></figure>
+      <figure data-p="0"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-realestate.webp?v=2" data-src="assets/video/hero-realestate.mp4?v=2"></video></figure>
       <figure data-p="1"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-stier.webp" data-src="assets/video/hero-stier.mp4"></video></figure>
       <figure data-p="2"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-promo.webp" data-src="assets/video/hero-promo.mp4"></video></figure>
       <figure data-p="3"><video muted loop playsinline disablepictureinpicture preload="none" poster="assets/video/hero-carlyanis.webp" data-src="assets/video/hero-carlyanis.mp4"></video></figure>
@@ -671,7 +672,7 @@ function introLogo(caja,D,hoja){
 const hdr=document.querySelector('header'),burger=document.querySelector('.burger'),links=document.querySelector('.links');
 addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30),{passive:true});
 burger.addEventListener('click',()=>{const o=links.classList.toggle('open');hdr.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o)});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');hdr.classList.remove('menu-open')}));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');hdr.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)}));
 document.getElementById('yr').textContent=new Date().getFullYear();
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -689,12 +690,35 @@ function close(){lb.classList.remove('open');document.body.style.overflow=''}
 shots.forEach((s,i)=>{s.addEventListener('click',()=>show(i));s.addEventListener('keydown',e=>{if(e.key==='Enter')show(i)})});
 lb.querySelector('.x').onclick=close;lb.querySelector('.prev').onclick=()=>show(cur-1);lb.querySelector('.next').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
-// hero: the cards slide sideways by themselves; only the front video plays, and only while visible
-const stack=document.querySelector('.stack'),cards=[...stack.querySelectorAll('figure')],lite=navigator.connection&&navigator.connection.saveData;let seen=false;
-function front(){cards.forEach(c=>{const v=c.firstElementChild;if(c.dataset.p==='0'&&seen){if(!lite){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}}else v.pause()})}
+// inicio: las tarjetas pasan solas de lado y las que se ven no se paran nunca; ninguna pasa al frente hasta estar lista
+const stack=document.querySelector('.stack'),cards=[...stack.querySelectorAll('figure')];
+let seen=false,sinVideo=!!(navigator.connection&&navigator.connection.saveData);
+const lista=c=>c.lastElementChild.tagName==='CANVAS'||c.firstElementChild.readyState>2;
+// si el teléfono bloquea los videos (ahorro de datos o de batería), los mismos cuadros salen de una imagen, a 12 por segundo
+async function hoja(c){
+  if(c.hoja)return;c.hoja=true;
+  const im=new Image(),l=document.createElement('canvas'),g=l.getContext('2d');l.width=288;l.height=432;
+  im.src=c.firstElementChild.dataset.src.replace('.mp4','-hoja.webp');
+  try{await im.decode()}catch(e){c.hoja=false;return}
+  let n=0;const pinta=()=>{g.drawImage(im,n%8*288,(n>>3)*432,288,432,0,0,288,432);n=(n+1)%48};
+  pinta();c.append(l);setInterval(()=>{if(seen&&!document.hidden)pinta()},1000/12);
+}
+function mover(){cards.forEach(c=>{const v=c.firstElementChild;if(c.hoja||!v.src)return;if(!seen)v.pause();else if(c.dataset.p!=='2')v.play().catch(e=>{if(e.name!=='AbortError'){if(e.name==='NotAllowedError'){sinVideo=true;cards.forEach(hoja)}else hoja(c)}})})}
+// el primero sale mientras baja; los demás se bajan enteros, uno a uno, para no pararse a mitad por la conexión
+async function cargar(){
+  if(sinVideo)return cards.forEach(hoja);
+  for(const c of cards){
+    const v=c.firstElementChild;v.preload='auto';
+    if(c===cards[0]){v.src=v.dataset.src;mover();await new Promise(r=>{v.oncanplaythrough=v.onerror=r;setTimeout(r,2500)})}
+    else{try{const r=await fetch(v.dataset.src);if(!r.ok)throw 0;v.src=URL.createObjectURL(await r.blob())}catch(e){v.src=v.dataset.src}mover()}
+    if(sinVideo)return;
+  }
+}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;front()},{threshold:.2}).observe(stack);
-  setInterval(()=>{if(seen&&!document.hidden){cards.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);front()}},4500);
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();cargar()}},{rootMargin:'100% 0px'}).observe(stack);
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;mover()}).observe(stack);
+  setInterval(()=>{if(!seen||document.hidden)return;if(lista(cards.find(c=>c.dataset.p==='1'))){cards.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);mover();setTimeout(()=>cards.find(c=>c.dataset.p==='2').firstElementChild.pause(),900)}else mover()},4500);
+  for(const e of ['visibilitychange','pageshow'])addEventListener(e,()=>{if(!document.hidden)mover()});
 }
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 </script>
