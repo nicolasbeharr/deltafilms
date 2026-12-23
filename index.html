@@ -692,21 +692,57 @@ lb.querySelector('.x').onclick=close;lb.querySelector('.prev').onclick=()=>show(
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 // inicio: las tarjetas pasan solas de lado y las que se ven no se paran nunca; ninguna pasa al frente hasta estar lista
 const stack=document.querySelector('.stack'),cards=[...stack.querySelectorAll('figure')];
-let seen=false,sinVideo=!!(navigator.connection&&navigator.connection.saveData);
+let seen=false,fuera=null,sinVideo=!!(navigator.connection&&navigator.connection.saveData);
 const lista=c=>c.lastElementChild.tagName==='CANVAS'||c.firstElementChild.readyState>2;
-// si el teléfono bloquea los videos (ahorro de datos o de batería), los mismos cuadros salen de una imagen, a 12 por segundo
+// si el teléfono bloquea los videos (ahorro de datos o de batería) se decodifica el mismo mp4 aquí y se pinta a sus 30 cuadros por segundo
 async function hoja(c){
   if(c.hoja)return;c.hoja=true;
+  try{if(!window.VideoDecoder)throw 0;await decodifica(c)}catch(e){await lamina(c)}
+}
+async function decodifica(c){
+  const r=await fetch(c.firstElementChild.dataset.src);if(!r.ok)throw 0;
+  const b=await r.arrayBuffer(),d=new DataView(b),s=new TextDecoder('latin1').decode(b),caja=n=>{const i=s.indexOf(n,s.indexOf('moov'));if(i<0)throw 0;return i+4};
+  // shortcut: vale para mp4 de una sola pista con los cuadros seguidos (así salen los hero-*.mp4); con audio habría que leer stsc
+  const z=caja('stsz'),a=caja('avcC'),N=d.getUint32(z+8),paso=d.getUint32(caja('stts')+12),orden=[],Q=[];
+  if(s.includes('ctts')){const q=caja('ctts');for(let i=0;i<d.getUint32(q+4);i++)for(let k=d.getUint32(q+8+i*8);k--;)orden.push(d.getUint32(q+12+i*8)/paso)}
+  for(let i=0,p=d.getUint32(caja('stco')+8);i<N;i++){const t=d.getUint32(z+12+i*4);Q.push(new Uint8Array(b,p,t));p+=t}
+  const conf={codec:'avc1.'+[1,2,3].map(i=>d.getUint8(a+i).toString(16).padStart(2,'0')).join(''),description:new Uint8Array(b,a,d.getUint32(a-8)-8),optimizeForLatency:true};
+  if(!(await VideoDecoder.isConfigSupported(conf)).supported)throw 0;
+  const l=document.createElement('canvas'),g=l.getContext('2d');
+  let dec,cola=[],metidos=0,sacados=0,reloj=0,puesto=0,antes=0,fallos=0;
+  const abre=()=>{cola.forEach(f=>f.close());cola=[];metidos=sacados=0;dec=new VideoDecoder({output:f=>{sacados++;cola.push(f)},error:()=>{}});dec.configure(conf)};
+  abre();
+  (function tic(x){
+    const dt=Math.min(x-antes||0,100);antes=x;
+    if(l.isConnected&&(!seen||document.hidden||c===fuera))return requestAnimationFrame(tic);
+    if(dec.state==='closed'){if(++fallos>5&&!l.isConnected)return lamina(c);abre()} // el teléfono lo cierra al salir de la página
+    while(cola.length+dec.decodeQueueSize<4&&metidos-sacados<20){const i=metidos%N;dec.decode(new EncodedVideoChunk({type:i?'delta':'key',timestamp:Math.round((metidos+(orden[i]||0))*1e6/30),data:Q[i]}));metidos++}
+    reloj+=dt*.03;
+    // avanza de uno en uno y solo salta si va atrasado, para que no tiemble cuando la pantalla también va a 30
+    if(cola.length&&(!l.isConnected||reloj-puesto>=.5)){
+      let n=Math.max(1,Math.min(cola.length,reloj-puesto>=2?reloj-puesto|0:1));
+      while(n-->1){cola.shift().close();puesto++}
+      const f=cola.shift();puesto++;
+      if(!l.isConnected){l.width=f.displayWidth;l.height=f.displayHeight;c.append(l);reloj=puesto}
+      g.drawImage(f,0,0);f.close();
+      if(reloj-puesto>4)reloj=puesto;
+    }
+    requestAnimationFrame(tic);
+  })(0);
+}
+// teléfonos sin VideoDecoder (iOS 16.3 o menos): los cuadros salen de una imagen, a 12 por segundo
+async function lamina(c){
   const im=new Image(),l=document.createElement('canvas'),g=l.getContext('2d');l.width=288;l.height=432;
   im.src=c.firstElementChild.dataset.src.replace('.mp4','-hoja.webp');
   try{await im.decode()}catch(e){c.hoja=false;return}
   let n=0;const pinta=()=>{g.drawImage(im,n%8*288,(n>>3)*432,288,432,0,0,288,432);n=(n+1)%48};
   pinta();c.append(l);setInterval(()=>{if(seen&&!document.hidden)pinta()},1000/12);
 }
-function mover(){cards.forEach(c=>{const v=c.firstElementChild;if(c.hoja||!v.src)return;if(!seen)v.pause();else if(c.dataset.p!=='2')v.play().catch(e=>{if(e.name!=='AbortError'){if(e.name==='NotAllowedError'){sinVideo=true;cards.forEach(hoja)}else hoja(c)}})})}
+async function hojas(){for(const c of cards)await hoja(c)}
+function mover(){cards.forEach(c=>{const v=c.firstElementChild;if(c.hoja||!v.src)return;if(!seen)v.pause();else if(c.dataset.p!=='2')v.play().catch(e=>{if(e.name!=='AbortError'){if(e.name==='NotAllowedError'){sinVideo=true;hojas()}else hoja(c)}})})}
 // el primero sale mientras baja; los demás se bajan enteros, uno a uno, para no pararse a mitad por la conexión
 async function cargar(){
-  if(sinVideo)return cards.forEach(hoja);
+  if(sinVideo)return hojas();
   for(const c of cards){
     const v=c.firstElementChild;v.preload='auto';
     if(c===cards[0]){v.src=v.dataset.src;mover();await new Promise(r=>{v.oncanplaythrough=v.onerror=r;setTimeout(r,2500)})}
@@ -717,7 +753,7 @@ async function cargar(){
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();cargar()}},{rootMargin:'100% 0px'}).observe(stack);
   new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;mover()}).observe(stack);
-  setInterval(()=>{if(!seen||document.hidden)return;if(lista(cards.find(c=>c.dataset.p==='1'))){cards.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);mover();setTimeout(()=>cards.find(c=>c.dataset.p==='2').firstElementChild.pause(),900)}else mover()},4500);
+  setInterval(()=>{if(!seen||document.hidden)return;if(lista(cards.find(c=>c.dataset.p==='1'))){cards.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);mover();fuera=null;setTimeout(()=>{fuera=cards.find(c=>c.dataset.p==='2');fuera.firstElementChild.pause()},900)}else mover()},4500);
   for(const e of ['visibilitychange','pageshow'])addEventListener(e,()=>{if(!document.hidden)mover()});
 }
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
